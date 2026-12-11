@@ -13,7 +13,7 @@ version and then the fixed one on the same tickets.
 articles into both model calls "so the model has all the context". Sentry's `gen_ai` spans
 showed the input token count per call, and the root span's per-ticket totals made it obvious:
 a mean of **6,070 input tokens per ticket**. Retrieving the top 3 articles first brought that to
-**882 input tokens per ticket** - 6.1x fewer - with no drop in answer quality.
+**882 input tokens per ticket** - 6.9x fewer - with no drop in answer quality.
 
 | per ticket | first version | fixed version |
 | --- | --- | --- |
