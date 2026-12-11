@@ -77,6 +77,17 @@ python triage.py --mode fixed --limit 5 --jsonl runs/fixed.jsonl
 - `sentry_sdk.ai.set_conversation_id(ticket_id)` groups a ticket's spans.
 - Parse failures are captured as real Sentry error events, not swallowed.
 
+## Tests
+
+```bash
+python -m unittest test_agent -v
+```
+
+19 tests, no network: the model is replaced with a scripted fake. They cover the SLA mapping, the JSON
+parsers and the repair path, the three tools, the token/cost accounting, the prompt size difference,
+and the T-1002 regression in both directions - one test reproduces the old silent misroute, another
+proves the fixed version lands on p1 / on-call / 15 minutes.
+
 ## Files
 
 - `triage.py` - the agent loop, both versions, `--mode naive|fixed`
@@ -84,5 +95,6 @@ python triage.py --mode fixed --limit 5 --jsonl runs/fixed.jsonl
 - `tools.py` - `search_kb`, `lookup_customer`, `sla_lookup`
 - `gen_data.py` - deterministic synthetic data (seed 7): 40 KB articles, 40 tickets, 200,000 customers
 - `demo.py` - three-ticket demo for the two-minute check
+- `test_agent.py` - the test suite
 
 The data is synthetic. No customer data was used.
